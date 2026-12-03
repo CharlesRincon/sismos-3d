@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Globo 3D interactivo con los sismos del mundo en tiempo real (datos del USGS), hecho con three.js." />
+    <title>Sismos en tiempo real · Globo 3D</title>
+  </head>
+  <body>
+    <div id="globe"></div>
+
+    <header class="panel top">
+      <h1>Sismos en tiempo real</h1>
+      <p class="sub">
+        Datos del <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">USGS</a> ·
+        <span id="status" role="status">Cargando…</span>
+        <button id="retry" class="link" hidden>Reintentar</button>
+      </p>
+      <div class="filters">
+        <label>Periodo <select id="period"></select></label>
+        <label>Magnitud <select id="mag"></select></label>
+      </div>
+      <div class="timeline">
+        <button id="play" class="play" aria-label="Reproducir el periodo">▶</button>
+        <input id="range" type="range" step="60000" aria-label="Momento del periodo" />
+      </div>
+      <p id="when" class="when">En vivo</p>
+    </header>
+
+    <aside class="panel list" aria-label="Sismos más fuertes">
+      <details id="top-details" open>
+        <summary>Más fuertes</summary>
+        <ol id="top"></ol>
+      </details>
+      <div class="legend" aria-hidden="true">
+        <div class="bar"></div>
+        <div class="ticks"><span>M0</span><span>M3.5</span><span>M7+</span></div>
+      </div>
+    </aside>
+
+    <section id="detail" class="panel detail" hidden aria-live="polite">
+      <button id="close" class="close" aria-label="Cerrar detalle">×</button>
+      <p class="mag"><span id="d-dot" class="dot"></span><span id="d-mag"></span></p>
+      <h2 id="d-place"></h2>
+      <dl>
+        <dt>Cuándo</dt><dd id="d-time"></dd>
+        <dt>Profundidad</dt><dd id="d-depth"></dd>
+        <dt>Coordenadas</dt><dd id="d-coords"></dd>
+      </dl>
+      <a id="d-link" target="_blank" rel="noopener">Ver ficha en el USGS ↗</a>
+    </section>
+
+    <noscript>Esta página necesita JavaScript y WebGL.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
