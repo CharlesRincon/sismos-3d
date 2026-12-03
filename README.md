@@ -1,5 +1,7 @@
 # Sismos en tiempo real · Globo 3D
 
+**[Ver en vivo →](https://charlesrincon.github.io/sismos-3d/)**
+
 Globo interactivo con los sismos del mundo según los feeds públicos del [USGS](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php), hecho con **three.js** y TypeScript, sin framework.
 
 - Fronteras dibujadas a partir de Natural Earth (`world-atlas`) y atmósfera con un shader de Fresnel.
